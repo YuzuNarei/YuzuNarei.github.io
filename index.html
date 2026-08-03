@@ -1,125 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SeiyuPage</title>
+  <title>SCP 终端 - 打字效果</title>
+  <!-- 引入 Typed.js 库 -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.11"></script>
   <style>
+    /* 你的原有样式，稍作微调 */
     body {
+      background: #000000;
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: #f4f7fb;
-      color: #333;
-    }
-    header {
-      background: linear-gradient(135deg, #4a90e2, #6c5ce7);
-      color: #fff;
-      padding: 60px 20px;
-      text-align: center;
-    }
-    main {
-      max-width: 900px;
-      margin: -40px auto 40px;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-    }
-    .container {
-      padding: 32px;
-    }
-    h1, h2 {
-      margin: 0;
-    }
-    h2 {
-      margin-top: 24px;
-      color: #4a4a4a;
-    }
-    p {
-      line-height: 1.8;
-      color: #555;
-    }
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-    .avatar {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: #dfe6fd;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      color: #4a90e2;
-      flex-shrink: 0;
-    }
-    .info {
-      flex: 1;
+      padding: 20px;
+      font-family: 'Courier New', monospace; /* 等宽字体更像终端 */
     }
     .card {
-      background: #fafbff;
-      padding: 20px;
-      border-radius: 14px;
-      margin-top: 24px;
-    }
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin: 16px 0 0;
-    }
-    .skill-item {
-      background: #eef3ff;
-      padding: 14px;
-      border-radius: 12px;
+      background: rgb(22, 215, 249);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
       text-align: center;
-      font-weight: 600;
-      color: #3a4aa0;
+      margin: 0 auto; /* 居中卡片 */
     }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #888;
-      font-size: 14px;
+    .button {
+      background: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      cursor: pointer;
     }
-    a {
-      color: #4a90e2;
-      text-decoration: none;
+    body h1 {
+      color: #fff;
+    }
+    body p {
+      color: #fff;
+      margin: 8px 0;    
+    }
+   
+    #typewriter-container p {
+      color: #fff;
+      margin: 8px 0;
+    }
+    
+    .typed-cursor {
+      color: #fff;
     }
   </style>
 </head>
-<body>
-  <header>
-    <h1>YuzuNarei</h1>
-    <p></p>
-  </header>
-  <main>
-    <div class="container">
-      <section class="profile">
-        
-        <div class="info">
-          <h2></h2>
-          <p></p>
-        </div>
-      </section>
-      <section class="card">
-        
-        <div class="skills">
-          
-        </div>
-      </section>
-      <section class="card">
-        <h2></h2>
-        <p>邮箱: <a >15940583721@163.com</a></p>
-        <p>GitHub: <a  target="_blank">https://github.com/YuzuNarei</a></p>
-      </section>
-    </div>
-  </main>
-  <footer>=)</footer>
+<body class="body">
+  <center><h1>欢迎访问！</h1></center>
+  <img src="image-scp-logo.png" alt="图片" style="display: block; margin: 0 auto; width: 40%; height: auto;">
+
+ 
+  <div id="typewriter-container"></div>
+
+  <script>
+   
+    document.addEventListener('DOMContentLoaded', function () {
+      // ★★★ 关键修改：在字符串中直接使用 <br> 标签换行 ★★★
+      const strings = [
+        '<span style="color:#fff;">你正在访问：位于 Site-CN-82/LC-01 的分站.....</span><br>' +
+        '<span style="color:#fff;">连接成功</span><br>' +
+        '<span style="color:#fff;">scp@site-cn-82:~$ ./login.sh</span><br>' +
+        '<span style="color:#fff;">####SCP基金会人员安全等级验证系统###</span><br>' +
+        '<span style="color:#f00;">请注意:本站点仅限授权人员访问，所需访问权限：3级.</span><br>' +
+        '<span style="color:#fff;">请输入你的凭证号码：********</span><br>' +
+        '<span style="color:#0f0;">访问权限已验证，请继续.<a href="#">进入主站</a></span>'
+      ];
+
+      
+      const typed = new Typed('#typewriter-container', {
+        strings: strings,
+        typeSpeed: 50,          
+        backSpeed: 0,        
+        loop: false,            
+        showCursor: true,     
+        cursorChar: '▌',      
+        autoInsertCss: true,   
+        contentType: 'html',  
+        smartBackspace: false,
+      });
+    });
+  </script>
 </body>
 </html>
